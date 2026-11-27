@@ -1,19 +1,45 @@
 {
   "name": "design-system",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
+  "description": "Shared UI for simple-blog: design tokens, fonts, and basic React components.",
   "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
   "scripts": {
     "tokens": "node scripts/build-tokens.ts",
+    "build": "npm run tokens && vite build -c vite.lib.config.ts && tsc -p tsconfig.build.json && node scripts/fix-dts.ts",
+    "prepare": "npm run build",
     "storybook": "npm run tokens && storybook dev -p 6006",
     "build-storybook": "npm run tokens && storybook build",
     "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@tabler/icons-react": "^3.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@storybook/addon-a11y": "10.6.9",
     "@storybook/addon-docs": "10.6.9",
     "@storybook/addon-themes": "10.6.9",
     "@storybook/react-vite": "10.6.9",
+    "@tabler/icons-react": "^3.53.0",
     "@types/node": "^24.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
@@ -24,8 +50,5 @@
     "storybook": "10.6.9",
     "typescript": "~5.9.3",
     "vite": "^8.4.0"
-  },
-  "dependencies": {
-    "@tabler/icons-react": "^3.53.0"
   }
 }
