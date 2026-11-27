@@ -1,0 +1,25 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { TextStyles } from '../docs/TokenDocs.tsx';
+
+<Meta title="Foundations/Typography" />
+
+# Typography
+
+Type is defined as primitive scales (`--ds-font-size-*`, `--ds-font-weight-*`, `--ds-line-height-*`,
+`--ds-letter-spacing-*`) combined into **text styles**. Prefer text styles over individual primitives.
+
+Each text style exposes four variables: `--ds-text-{style}-size`, `-weight`, `-line-height`, `-letter-spacing`.
+
+## Text styles
+
+<TextStyles />
+
+## Font families
+
+| Token | Use for |
+| --- | --- |
+| `--ds-font-family-sans` | All UI and body text |
+| `--ds-font-family-mono` | Code, tabular IDs |
+
+The stacks list Inter and JetBrains Mono first and fall back to system fonts. Load the web fonts in your app if you
+want them.

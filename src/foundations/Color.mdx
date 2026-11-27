@@ -1,0 +1,24 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { PaletteSwatches, SemanticColors } from '../docs/TokenDocs.tsx';
+
+<Meta title="Foundations/Color" />
+
+# Color
+
+Color comes in two layers:
+
+1. **Semantic tokens** — named by purpose (`bg-surface`, `text-secondary`, `danger-default`). These change per
+   theme. **Components should only use these.**
+2. **Palette** — raw hues and steps. They exist to feed the semantic tokens.
+
+## Semantic tokens
+
+Prefix: `--ds-color-*`
+
+<SemanticColors />
+
+## Palette
+
+Prefix: `--ds-palette-*`
+
+<PaletteSwatches />

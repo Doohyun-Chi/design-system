@@ -1,0 +1,50 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# Design System
+
+The foundation layer: **design tokens**, a **theme** (light / dark), and a minimal **global baseline**.
+Components will be built on top of these.
+
+## Principles
+
+- **Tokens are the single source of truth.** Raw values live in `src/tokens/*.ts`. The CSS custom properties in
+  `src/styles/tokens.css` are generated from them (`npm run tokens`) — never edit that file by hand.
+- **Components use semantic tokens, not the palette.** Reach for `--ds-color-text-secondary`, not
+  `--ds-palette-neutral-600`, so themes can swap values.
+- **Everything is a CSS variable.** Components stay theme-agnostic; theming is a matter of changing variables.
+
+## Using tokens
+
+```css
+.card {
+  background: var(--ds-color-bg-surface);
+  padding: var(--ds-space-4);
+  border-radius: var(--ds-radius-md);
+  box-shadow: var(--ds-shadow-md);
+}
+```
+
+```ts
+import { cssVar } from 'design-system';
+
+const style = { padding: cssVar('space', 4) }; // → 'var(--ds-space-4)'
+```
+
+## Theming
+
+Light is the default. Dark mode applies when an ancestor has `data-theme="dark"`, or automatically from the OS
+setting unless `data-theme="light"` is set. Use the theme switcher in the Storybook toolbar to preview.
+
+## Project layout
+
+```
+src/
+  tokens/        Token definitions (TS source of truth) + CSS generator
+  styles/        tokens.css (generated) and base.css (global baseline)
+  foundations/   These docs
+  docs/          Internal helpers for rendering token docs
+scripts/
+  build-tokens.ts
+```
