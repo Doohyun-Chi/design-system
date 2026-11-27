@@ -12,8 +12,8 @@ export const palette = {
     100: '#f4efe5',
     200: '#e3ded4', // border
     300: '#cfc8bc',
-    400: '#a39c92', // muted text
-    500: '#7d7780',
+    400: '#a39c92', // simple-blog's original muted text (too light for text on paper)
+    500: '#736d76', // muted text — 4.7:1 on paper, 5:1 on white
     600: '#5b5560', // default text
     700: '#34303a', // body text
     800: '#26222a',
@@ -87,7 +87,7 @@ export const semanticColors = {
     'text-primary': p.neutral[900],
     'text-body': p.neutral[700],
     'text-secondary': p.neutral[600],
-    'text-tertiary': p.neutral[400],
+    'text-tertiary': p.neutral[500],
     'text-disabled': p.neutral[300],
     'text-inverse': p.neutral[0],
     'text-on-accent': p.neutral[0],

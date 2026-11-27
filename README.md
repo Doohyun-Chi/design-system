@@ -11,8 +11,12 @@ a light/dark theme, and basic React components — `Text`, `Icon`, `Button`, `Ic
 From GitHub, pinned to a tag. npm builds the package on install (`prepare`), so no registry is needed:
 
 ```sh
-npm install github:Doohyun-Chi/design-system#v0.1.0
+npm install git+https://github.com/Doohyun-Chi/design-system.git#v0.1.1
 ```
+
+Use the `git+https` URL. With the `github:` shorthand, npm records the dependency in `package-lock.json` as
+`git+ssh://git@github.com/…`, and `npm ci` then fails on a CI runner that has no SSH key. If the lock file already has
+`git+ssh`, change that entry's `resolved` to `git+https://github.com/Doohyun-Chi/design-system.git#<commit sha>`.
 
 Peer dependencies: `react`, `react-dom` (19) and `@tabler/icons-react` (3).
 
@@ -33,7 +37,11 @@ import { Button, Field, IconButton, TextInput } from 'design-system';
 ```
 
 `styles.css` holds the fonts, the tokens, a small global baseline (box-sizing, body font and colors, focus ring)
-and the component styles. Tokens are plain CSS variables (`--ds-color-text-primary`, `--ds-space-4`, …), so any
+and the component styles.
+
+> **The baseline sets `box-sizing: border-box` on every element** (`*, ::before, ::after`). In an app written for the
+> browser default (`content-box`), an element with a fixed `height` or `width` plus padding or border gets smaller.
+> Check such elements after adding the stylesheet, and give them `box-sizing: content-box` where the layout moved. Tokens are plain CSS variables (`--ds-color-text-primary`, `--ds-space-4`, …), so any
 CSS can use them.
 
 **Theme:** light by default; dark with `data-theme="dark"` on an ancestor, or automatically from the OS unless
