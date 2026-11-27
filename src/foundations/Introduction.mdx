@@ -4,8 +4,12 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 # Design System
 
-The foundation layer: **design tokens**, a **theme** (light / dark), and a minimal **global baseline**.
-Components will be built on top of these.
+Shared UI for simple-blog and what comes after it: **design tokens**, a **theme** (light / dark), **web fonts**, a
+minimal **global baseline**, and the **basic components** — `Text`, `Icon`, `Button` / `IconButton`, and the inputs
+(`Field`, `TextInput`, `TextArea`, `Select`, `Checkbox`).
+
+The values (warm paper background, brown accent, Pretendard / D2Coding) and the component variants are taken from the
+patterns simple-blog repeated across its stylesheets.
 
 ## Principles
 
@@ -26,6 +30,17 @@ Components will be built on top of these.
 }
 ```
 
+```tsx
+import { IconDeviceFloppy } from '@tabler/icons-react';
+import { Button, Field, IconButton, Text, TextInput } from 'design-system';
+
+<Field label="닉네임" hint="블로그에서 사용할 닉네임">
+  <TextInput value={nickname} onChange={(e) => setNickname(e.target.value)} />
+</Field>
+<IconButton icon={IconDeviceFloppy} label="저장" />
+<Button variant="primary">확인</Button>
+```
+
 ```ts
 import { cssVar } from 'design-system';
 
@@ -42,7 +57,8 @@ setting unless `data-theme="light"` is set. Use the theme switcher in the Storyb
 ```
 src/
   tokens/        Token definitions (TS source of truth) + CSS generator
-  styles/        tokens.css (generated) and base.css (global baseline)
+  components/    Text, Icon, Button, Field and the inputs (one folder each, with stories)
+  styles/        fonts.css, tokens.css (generated) and base.css (global baseline)
   foundations/   These docs
   docs/          Internal helpers for rendering token docs
 scripts/

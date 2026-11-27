@@ -1,6 +1,6 @@
 import { palette, semanticColors, type SemanticColor, type ThemeName } from './color.ts';
-import { fontFamily, fontSize, fontWeight, letterSpacing, lineHeight, textStyles } from './typography.ts';
-import { breakpoint, duration, easing, radius, shadow, space, zIndex } from './layout.ts';
+import { fontFamily, fontSize, fontWeight, lineHeight, textStyles } from './typography.ts';
+import { breakpoint, duration, easing, iconSize, radius, shadow, space, zIndex } from './layout.ts';
 
 /** Prefix for every CSS custom property the system emits. */
 export const PREFIX = 'ds';
@@ -26,7 +26,6 @@ export function staticVars(): Vars {
     acc[cssVarName('text', name, 'size')] = cssVar('font-size', s.size);
     acc[cssVarName('text', name, 'weight')] = cssVar('font-weight', s.weight);
     acc[cssVarName('text', name, 'line-height')] = cssVar('line-height', s.lineHeight);
-    acc[cssVarName('text', name, 'letter-spacing')] = cssVar('letter-spacing', s.letterSpacing);
     return acc;
   }, {});
 
@@ -36,10 +35,10 @@ export function staticVars(): Vars {
     ...group('font-weight', fontWeight),
     ...group('font-size', fontSize),
     ...group('line-height', lineHeight),
-    ...group('letter-spacing', letterSpacing),
     ...textStyleVars,
     ...group('space', space),
     ...group('radius', radius),
+    ...group('icon-size', iconSize),
     ...group('shadow', shadow),
     ...group('breakpoint', breakpoint),
     ...group('z', zIndex),

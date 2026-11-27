@@ -1,4 +1,4 @@
-/* Minimal global baseline. Import after tokens.css. */
+/* Minimal global baseline. Import after fonts.css and tokens.css. */
 *,
 *::before,
 *::after {
@@ -13,12 +13,21 @@ html {
 body {
   margin: 0;
   background: var(--ds-color-bg-canvas);
-  color: var(--ds-color-text-primary);
+  color: var(--ds-color-text-secondary);
   font-family: var(--ds-font-family-sans);
   font-size: var(--ds-text-body-size);
   line-height: var(--ds-text-body-line-height);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--ds-font-family-mono);
 }
 
 :focus-visible {

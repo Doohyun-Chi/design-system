@@ -7,6 +7,7 @@ import {
   easing,
   fontSize,
   fontWeight,
+  lineHeight,
   palette,
   radius,
   semanticColors,
@@ -82,7 +83,7 @@ export function TextStyles() {
               <code>{name}</code>
             </td>
             <td style={{ whiteSpace: 'nowrap', color: '#6b7280' }}>
-              {fontSize[s.size]} / {s.weight} ({fontWeight[s.weight]})
+              {fontSize[s.size]} / {s.weight} ({fontWeight[s.weight]}) / {lineHeight[s.lineHeight]}
             </td>
             <td
               style={{
@@ -90,10 +91,9 @@ export function TextStyles() {
                 fontSize: cssVar('text', name, 'size'),
                 fontWeight: cssVar('text', name, 'weight'),
                 lineHeight: cssVar('text', name, 'line-height'),
-                letterSpacing: cssVar('text', name, 'letter-spacing'),
               }}
             >
-              The quick brown fox
+              영원한 개발자를 향해 · Dreaming for the Future
             </td>
           </tr>
         ))}

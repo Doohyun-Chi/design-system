@@ -1,0 +1,24 @@
+.ds-text {
+  margin: 0;
+  font-size: var(--ds-text-size);
+  font-weight: var(--ds-text-weight);
+  line-height: var(--ds-text-line-height);
+  color: var(--ds-text-color, inherit);
+  /* Korean breaks only between words; a word wider than the line (a long URL) still breaks. */
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.ds-text--truncate {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ds-text--italic {
+  font-style: italic;
+}
+
+.ds-text--mono {
+  font-family: var(--ds-font-family-mono);
+}

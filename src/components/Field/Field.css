@@ -1,0 +1,32 @@
+.ds-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.ds-field__label {
+  font-weight: var(--ds-font-weight-semibold);
+  color: var(--ds-color-text-primary);
+}
+
+.ds-field__hint,
+.ds-field__error {
+  margin: 0;
+  font-size: var(--ds-font-size-sm);
+}
+
+.ds-field__hint {
+  color: var(--ds-color-text-tertiary);
+}
+
+.ds-field__error {
+  color: var(--ds-color-danger-text);
+}
+
+/* Controls laid out side by side inside one field, e.g. a link's text and its slug. */
+.ds-field__row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}

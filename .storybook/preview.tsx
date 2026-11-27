@@ -1,5 +1,6 @@
 import type { Preview } from '@storybook/react-vite';
 import { withThemeByDataAttribute } from '@storybook/addon-themes';
+import '../src/styles/fonts.css';
 import '../src/styles/tokens.css';
 import '../src/styles/base.css';
 import './docs.css';
@@ -9,7 +10,7 @@ const preview: Preview = {
     layout: 'centered',
     controls: { matchers: { color: /(background|color)$/i } },
     options: {
-      storySort: { order: ['Introduction', 'Foundations', ['Color', 'Typography', 'Spacing', 'Radius', 'Elevation', 'Motion'], 'Components'] },
+      storySort: { order: ['Introduction', 'Foundations', ['Color', 'Typography', 'Icons', 'Spacing', 'Radius', 'Elevation', 'Motion'], 'Components'] },
     },
   },
   decorators: [

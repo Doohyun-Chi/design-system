@@ -17,11 +17,17 @@ export const space = {
 
 export const radius = {
   none: '0',
-  sm: '0.25rem',
-  md: '0.5rem',
-  lg: '0.75rem',
-  xl: '1rem',
+  sm: '3px', // controls: inputs, buttons
+  md: '4px', // tiles, code blocks
+  lg: '6px', // dialogs, panels
   full: '9999px',
+} as const;
+
+/** Icon sizes, relative to the surrounding text so icons scale with it. */
+export const iconSize = {
+  sm: '0.9em',
+  md: '1.1em',
+  lg: '1.25em',
 } as const;
 
 export const shadow = {

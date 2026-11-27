@@ -23,5 +23,8 @@
     "storybook": "10.6.9",
     "typescript": "~5.9.3",
     "vite": "^8.4.0"
+  },
+  "dependencies": {
+    "@tabler/icons-react": "^3.53.0"
   }
 }

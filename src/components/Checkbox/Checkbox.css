@@ -1,0 +1,20 @@
+.ds-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ds-checkbox__input {
+  width: 1em;
+  height: 1em;
+  margin: 0;
+  accent-color: var(--ds-color-accent-default);
+  cursor: inherit;
+}
+
+.ds-checkbox:has(.ds-checkbox__input:disabled) {
+  cursor: not-allowed;
+  opacity: 0.5;
+}

@@ -1,0 +1,86 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import {
+  IconDeviceFloppy, IconWorldUpload, IconWorldCheck, IconTrash, IconPencil, IconEdit, IconFilePlus, IconList,
+  IconCopy, IconCheck, IconRss, IconLogin, IconLogout, IconMenu2, IconBooks, IconPlus, IconCalendarCheck,
+  IconPencilPlus, IconArticle, IconBookOff, IconTag, IconReplace, IconArrowBarToDown, IconVectorBezier2, IconSitemap,
+} from '@tabler/icons-react';
+import { Icon } from '../components/Icon/Icon.tsx';
+
+<Meta title="Foundations/Icons" />
+
+# Icons
+
+Icons come from [Tabler Icons](https://tabler.io/icons) (`@tabler/icons-react`), through the `Icon` component.
+
+## Rules
+
+- **Size follows the text.** Sizes are in `em`, so an icon grows and shrinks with the text beside it.
+- **Color follows the text.** Icons draw in `currentColor`; color the parent, not the icon.
+- **Name icon-only controls.** A button showing only an icon must have a `title` and `aria-label` —
+  `IconButton` requires a `label` and sets both.
+- **Decorative by default.** `Icon` is hidden from assistive technology unless you give it a `label`.
+
+```tsx
+import { IconTrash } from '@tabler/icons-react';
+import { Icon, IconButton } from 'design-system';
+
+<Icon icon={IconTrash} />                        // 1.1em, decorative
+<Icon icon={IconTrash} size="lg" label="삭제" />  // announced as an image
+<IconButton icon={IconTrash} label="삭제" variant="danger" />
+```
+
+## Sizes
+
+| Token | Value | Use for |
+| --- | --- | --- |
+| `sm` / `--ds-icon-size-sm` | 0.9em | Small inline actions (edit beside a title) |
+| `md` / `--ds-icon-size-md` | 1.1em | Default: beside text in links and buttons |
+| `lg` / `--ds-icon-size-lg` | 1.25em | Icon-only buttons |
+
+Any CSS length also works, e.g. `size="5em"` for an empty-state illustration.
+
+<div style={{ display: 'flex', gap: 32, alignItems: 'baseline', margin: '16px 0 32px', fontSize: 18 }}>
+  <span><Icon icon={IconPencil} size="sm" /> sm</span>
+  <span><Icon icon={IconPencil} size="md" /> md</span>
+  <span><Icon icon={IconPencil} size="lg" /> lg</span>
+</div>
+
+## Icons in use
+
+The meanings simple-blog has settled on. Reuse them so the same action always has the same icon.
+
+<div className="ds-doc-grid">
+  {[
+    [IconDeviceFloppy, 'Save', 'IconDeviceFloppy'],
+    [IconWorldUpload, 'Publish', 'IconWorldUpload'],
+    [IconWorldCheck, 'Published', 'IconWorldCheck'],
+    [IconTrash, 'Delete', 'IconTrash'],
+    [IconEdit, 'Edit (post)', 'IconEdit'],
+    [IconPencil, 'Edit (item)', 'IconPencil'],
+    [IconPencilPlus, 'Write review', 'IconPencilPlus'],
+    [IconFilePlus, 'New post', 'IconFilePlus'],
+    [IconPlus, 'Add', 'IconPlus'],
+    [IconList, 'All posts', 'IconList'],
+    [IconArticle, 'Read review', 'IconArticle'],
+    [IconCopy, 'Copy', 'IconCopy'],
+    [IconCheck, 'Copied / done', 'IconCheck'],
+    [IconRss, 'Feed', 'IconRss'],
+    [IconLogin, 'Sign in', 'IconLogin'],
+    [IconLogout, 'Sign out', 'IconLogout'],
+    [IconMenu2, 'More (menu)', 'IconMenu2'],
+    [IconBooks, 'Bookshelf', 'IconBooks'],
+    [IconCalendarCheck, 'Check in', 'IconCalendarCheck'],
+    [IconBookOff, 'No thumbnail', 'IconBookOff'],
+    [IconTag, 'Rename slug', 'IconTag'],
+    [IconReplace, 'Replace file', 'IconReplace'],
+    [IconArrowBarToDown, 'Insert into body', 'IconArrowBarToDown'],
+    [IconVectorBezier2, 'draw.io diagram', 'IconVectorBezier2'],
+    [IconSitemap, 'Mermaid diagram', 'IconSitemap'],
+  ].map(([glyph, meaning, name]) => (
+    <div key={name} style={{ display: 'grid', gap: 4, justifyItems: 'start', fontSize: 13 }}>
+      <Icon icon={glyph} size="1.75rem" />
+      <strong>{meaning}</strong>
+      <code style={{ fontSize: 11 }}>{name}</code>
+    </div>
+  ))}
+</div>

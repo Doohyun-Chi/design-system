@@ -5,21 +5,45 @@ import { TextStyles } from '../docs/TokenDocs.tsx';
 
 # Typography
 
-Type is defined as primitive scales (`--ds-font-size-*`, `--ds-font-weight-*`, `--ds-line-height-*`,
-`--ds-letter-spacing-*`) combined into **text styles**. Prefer text styles over individual primitives.
+Type is defined as primitive scales (`--ds-font-size-*`, `--ds-font-weight-*`, `--ds-line-height-*`) combined into
+**text styles**. Prefer text styles — via the [`Text`](?path=/docs/components-text--docs) component, or the
+`--ds-text-{style}-size | -weight | -line-height` variables — over individual primitives.
 
-Each text style exposes four variables: `--ds-text-{style}-size`, `-weight`, `-line-height`, `-letter-spacing`.
+## Fonts
+
+| Token | Font | Use for |
+| --- | --- | --- |
+| `--ds-font-family-sans` | **Pretendard Variable** (weights 45–920) | All UI and reading text, Korean and Latin |
+| `--ds-font-family-mono` | **D2Coding** (400, 700) | Code, keys, slugs |
+
+Both are loaded from the jsDelivr CDN by `src/styles/fonts.css` with `font-display: swap`, so text shows in the system
+fallback right away. Importing the package (`import 'design-system'`) includes it.
+
+<p style={{ fontFamily: 'var(--ds-font-family-sans)', fontSize: '1.5rem', margin: '16px 0 4px' }}>
+  Pretendard — 다람쥐 헌 쳇바퀴에 타고파. The quick brown fox.
+</p>
+<p style={{ fontFamily: 'var(--ds-font-family-mono)', fontSize: '1.25rem', margin: '0 0 32px' }}>
+  D2Coding — const 글자 = 'monospace'; // 0O 1lI
+</p>
 
 ## Text styles
 
 <TextStyles />
 
-## Font families
-
-| Token | Use for |
+| Style | Where simple-blog uses it |
 | --- | --- |
-| `--ds-font-family-sans` | All UI and body text |
-| `--ds-font-family-mono` | Code, tabular IDs |
+| `display` | Site title in the header |
+| `title` | Post title |
+| `heading` | Section headings, search condition |
+| `subtitle` | Site subtitle |
+| `item-title` | A book's title in a list |
+| `label` | Form field labels |
+| `body` | Default UI text |
+| `reading` | Post and editor content (line height 1.8) |
+| `small` | Hints, notes, dates, errors |
+| `caption` | Navigation items, book dates |
 
-The stacks list Inter and JetBrains Mono first and fall back to system fonts. Load the web fonts in your app if you
-want them.
+## Korean line breaking
+
+`Text` sets `word-break: keep-all` and `overflow-wrap: break-word`: Korean breaks only between words, and only a word
+wider than the whole line (a long URL) is broken.

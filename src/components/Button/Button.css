@@ -1,0 +1,102 @@
+.ds-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25em;
+  flex: none;
+  padding: 0.25em 0.8em;
+  font: inherit;
+  line-height: var(--ds-line-height-normal);
+  white-space: nowrap;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: var(--ds-radius-sm);
+  cursor: pointer;
+  transition:
+    color var(--ds-duration-fast) var(--ds-easing-standard),
+    background-color var(--ds-duration-fast) var(--ds-easing-standard),
+    border-color var(--ds-duration-fast) var(--ds-easing-standard);
+}
+
+.ds-button:disabled,
+.ds-button[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.ds-button--sm {
+  padding: 0.2em 0.6em;
+  font-size: 0.85em;
+}
+
+/* Secondary: the everyday bordered button. */
+.ds-button--secondary {
+  color: var(--ds-color-text-primary);
+  background: var(--ds-color-bg-surface);
+  border-color: var(--ds-color-border-default);
+}
+
+.ds-button--secondary:hover:not(:disabled),
+.ds-button--secondary[aria-pressed='true'] {
+  color: var(--ds-color-accent-text);
+  border-color: var(--ds-color-accent-default);
+}
+
+/* Primary: the main action of a view, filled with the accent. */
+.ds-button--primary {
+  color: var(--ds-color-text-on-accent);
+  background: var(--ds-color-accent-default);
+  border-color: var(--ds-color-accent-default);
+}
+
+.ds-button--primary:hover:not(:disabled) {
+  background: var(--ds-color-accent-hover);
+  border-color: var(--ds-color-accent-hover);
+}
+
+/* Danger: cannot be undone. Outlined in red, filled on hover. */
+.ds-button--danger {
+  color: var(--ds-color-danger-text);
+  background: var(--ds-color-bg-surface);
+  border-color: var(--ds-color-danger-default);
+}
+
+.ds-button--danger:hover:not(:disabled) {
+  color: var(--ds-color-text-on-accent);
+  background: var(--ds-color-danger-default);
+}
+
+/* Ghost: no chrome, for toolbars and small inline actions. */
+.ds-button--ghost {
+  color: var(--ds-color-text-body);
+  background: none;
+}
+
+.ds-button--ghost:hover:not(:disabled),
+.ds-button--ghost[aria-pressed='true'] {
+  color: var(--ds-color-accent-text);
+}
+
+/* Link: looks like a link, behaves like a button (or is an <a> with buttonClassName). */
+.ds-button--link {
+  padding: 0;
+  color: var(--ds-color-accent-text);
+  background: none;
+  border: 0;
+}
+
+.ds-button--link:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+/* Icon-only: square, as tall as a text input of the same size. */
+.ds-button--icon {
+  padding: 0;
+  width: calc(2em + 2px);
+  height: calc(2em + 2px);
+}
+
+.ds-button--icon.ds-button--sm {
+  width: calc(1.7em + 2px);
+  height: calc(1.7em + 2px);
+}

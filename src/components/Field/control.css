@@ -1,0 +1,60 @@
+/* The shared look of text inputs, text areas and selects. */
+.ds-control {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0.25em 0.75em;
+  font: inherit;
+  line-height: var(--ds-line-height-normal);
+  color: var(--ds-color-text-primary);
+  background: var(--ds-color-bg-surface);
+  border: 1px solid var(--ds-color-border-default);
+  border-radius: var(--ds-radius-sm);
+  transition: border-color var(--ds-duration-fast) var(--ds-easing-standard);
+}
+
+.ds-control::placeholder {
+  color: var(--ds-color-text-tertiary);
+}
+
+.ds-control:hover:not(:disabled):not([readonly]) {
+  border-color: var(--ds-color-border-strong);
+}
+
+.ds-control:focus-visible {
+  outline: 2px solid var(--ds-color-border-focus);
+  outline-offset: -1px;
+  border-color: var(--ds-color-border-focus);
+}
+
+.ds-control[readonly] {
+  color: var(--ds-color-text-secondary);
+  background: var(--ds-color-bg-subtle);
+}
+
+.ds-control:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.ds-control[aria-invalid='true'] {
+  border-color: var(--ds-color-danger-default);
+}
+
+.ds-control--sm {
+  padding: 0.1em 0.4em;
+  font-size: 0.85em;
+}
+
+.ds-control--mono {
+  font-family: var(--ds-font-family-mono);
+}
+
+textarea.ds-control {
+  resize: vertical;
+}
+
+select.ds-control {
+  cursor: pointer;
+}
