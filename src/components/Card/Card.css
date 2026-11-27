@@ -1,0 +1,93 @@
+/* A picture on the left, the content on the right, 1rem apart. */
+.ds-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ds-space-4);
+  min-width: 0;
+}
+
+.ds-card__media {
+  flex: 0 0 var(--ds-card-media-width, 7em);
+  width: var(--ds-card-media-width, 7em);
+  min-width: 0;
+}
+
+.ds-card__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--ds-color-border-default);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-color-bg-subtle);
+}
+
+.ds-card__media a {
+  display: block;
+  border-radius: var(--ds-radius-md);
+}
+
+.ds-card__content {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1);
+}
+
+.ds-card__title {
+  margin: 0;
+  font-size: var(--ds-text-item-title-size);
+  font-weight: var(--ds-text-item-title-weight);
+  line-height: var(--ds-text-item-title-line-height);
+  color: var(--ds-color-text-primary);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.ds-card__title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ds-card__title-link:hover,
+.ds-card__title-link:focus-visible {
+  text-decoration: underline;
+}
+
+/* Something small beside the title, e.g. an edit button. */
+.ds-card__title-addon {
+  display: inline-flex;
+  vertical-align: middle;
+  margin-left: 0.4em;
+}
+
+.ds-card__meta {
+  font-size: var(--ds-text-small-size);
+  line-height: var(--ds-text-small-line-height);
+  color: var(--ds-color-text-tertiary);
+}
+
+.ds-card__body {
+  margin: 0;
+  color: var(--ds-color-text-body);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* Cut the body off after --ds-card-lines lines, with an ellipsis. */
+.ds-card__body--clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--ds-card-lines);
+  line-clamp: var(--ds-card-lines);
+  overflow: hidden;
+}
+
+.ds-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-1) var(--ds-space-4);
+  margin-top: var(--ds-space-1);
+  font-size: var(--ds-text-small-size);
+}

@@ -1,0 +1,99 @@
+import type { CSSProperties, ElementType, HTMLAttributes, ReactNode } from 'react';
+import { cx } from '../cx.ts';
+import './Card.css';
+
+export interface CardImage {
+  src: string;
+  /** Describe the picture, or pass `''` when the title already says what it shows. */
+  alt: string;
+}
+
+export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
+  /** The picture on the left. Its width is `mediaWidth`; its height follows its proportions. */
+  image?: CardImage;
+  /** Custom content for the picture column, e.g. a fallback icon when there is no picture. Overrides `image`. */
+  media?: ReactNode;
+  /** Width of the picture column. Defaults to `7em`. */
+  mediaWidth?: string;
+  title: ReactNode;
+  /** Makes the title (and the picture) a link. */
+  href?: string;
+  /** Open `href` in a new tab (e.g. a seller's page). */
+  external?: boolean;
+  /** Heading element of the title. Defaults to `h3`. */
+  titleAs?: ElementType;
+  /** Something small after the title, e.g. an edit `IconButton`. */
+  titleAddon?: ReactNode;
+  /** A small line under the title: date, author. */
+  meta?: ReactNode;
+  /** The body text. */
+  children?: ReactNode;
+  /** Cut the body off after this many lines, with an ellipsis. */
+  lines?: number;
+  /** Links and buttons under the body. */
+  actions?: ReactNode;
+  /** The card's own element. Defaults to `article`. */
+  as?: ElementType;
+}
+
+/**
+ * Content with a picture: the picture on the left, then 1rem, then the title, a meta line, the body and
+ * actions on the right. For post and book lists.
+ */
+export function Card({
+  image,
+  media,
+  mediaWidth,
+  title,
+  href,
+  external,
+  titleAs: Title = 'h3',
+  titleAddon,
+  meta,
+  children,
+  lines,
+  actions,
+  as: Element = 'article',
+  className,
+  style,
+  ...rest
+}: CardProps) {
+  const linkProps = href ? { href, ...(external && { target: '_blank', rel: 'noopener noreferrer' }) } : null;
+  const picture = media ?? (image && <img src={image.src} alt={image.alt} loading="lazy" />);
+  const vars = {
+    ...(mediaWidth && { '--ds-card-media-width': mediaWidth }),
+    ...(lines !== undefined && { '--ds-card-lines': lines }),
+  } as CSSProperties;
+
+  return (
+    <Element className={cx('ds-card', className)} style={{ ...vars, ...style }} {...rest}>
+      {picture && (
+        <div className="ds-card__media">
+          {/* The title carries the same link, so the picture's copy is skipped by keyboard and screen readers. */}
+          {linkProps && !media ? (
+            <a {...linkProps} tabIndex={-1} aria-hidden="true">
+              {picture}
+            </a>
+          ) : (
+            picture
+          )}
+        </div>
+      )}
+      <div className="ds-card__content">
+        <Title className="ds-card__title">
+          {linkProps ? (
+            <a className="ds-card__title-link" {...linkProps}>
+              {title}
+            </a>
+          ) : (
+            title
+          )}
+          {titleAddon && <span className="ds-card__title-addon">{titleAddon}</span>}
+        </Title>
+        {meta && <div className="ds-card__meta">{meta}</div>}
+        {children && <div className={cx('ds-card__body', lines !== undefined && 'ds-card__body--clamp')}>{children}</div>}
+        {actions && <div className="ds-card__actions">{actions}</div>}
+      </div>
+    </Element>
+  );
+}

@@ -11,7 +11,7 @@ a light/dark theme, and basic React components — `Text`, `Icon`, `Button`, `Ic
 From GitHub, pinned to a tag. npm builds the package on install (`prepare`), so no registry is needed:
 
 ```sh
-npm install git+https://github.com/Doohyun-Chi/design-system.git#v0.1.1
+npm install git+https://github.com/Doohyun-Chi/design-system.git#v0.2.0
 ```
 
 Use the `git+https` URL. With the `github:` shorthand, npm records the dependency in `package-lock.json` as
