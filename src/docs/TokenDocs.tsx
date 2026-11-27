@@ -87,7 +87,7 @@ export function TextStyles() {
             </td>
             <td
               style={{
-                fontFamily: cssVar('font-family', 'sans'),
+                fontFamily: cssVar('text', name, 'family'),
                 fontSize: cssVar('text', name, 'size'),
                 fontWeight: cssVar('text', name, 'weight'),
                 lineHeight: cssVar('text', name, 'line-height'),

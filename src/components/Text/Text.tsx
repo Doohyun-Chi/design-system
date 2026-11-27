@@ -36,6 +36,8 @@ const defaultElement: Record<TextStyle, ElementType> = {
   reading: 'div',
   small: 'p',
   caption: 'span',
+  code: 'code',
+  'code-block': 'pre',
 };
 
 /** The tone each style uses when none is given. */
@@ -47,6 +49,8 @@ const defaultTone: Partial<Record<TextStyle, TextTone>> = {
   label: 'primary',
   reading: 'body',
   small: 'tertiary',
+  code: 'primary',
+  'code-block': 'primary',
 };
 
 export interface TextProps extends HTMLAttributes<HTMLElement> {
@@ -77,6 +81,7 @@ export function Text({
   const Element = as ?? defaultElement[variant];
   const resolvedTone = tone ?? defaultTone[variant] ?? 'inherit';
   const vars = {
+    '--ds-text-family': cssVar('text', variant, 'family'),
     '--ds-text-size': cssVar('text', variant, 'size'),
     '--ds-text-weight': cssVar('text', variant, 'weight'),
     '--ds-text-line-height': cssVar('text', variant, 'line-height'),

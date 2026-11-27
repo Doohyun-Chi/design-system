@@ -45,9 +45,35 @@ export const textStyles = {
   'reading': { size: 'md', weight: 'regular', lineHeight: 'relaxed' },
   'small': { size: 'sm', weight: 'regular', lineHeight: 'normal' },
   'caption': { size: 'xs', weight: 'regular', lineHeight: 'normal' },
+  /** Code-like values on their own: keys, slugs, paths, file names. */
+  'code': { size: 'sm', weight: 'regular', lineHeight: 'normal', family: 'mono' },
+  /** Multi-line code in a block. */
+  'code-block': { size: 'sm', weight: 'regular', lineHeight: 'normal', family: 'mono' },
 } as const satisfies Record<
   string,
-  { size: keyof typeof fontSize; weight: keyof typeof fontWeight; lineHeight: keyof typeof lineHeight }
+  {
+    size: keyof typeof fontSize;
+    weight: keyof typeof fontWeight;
+    lineHeight: keyof typeof lineHeight;
+    /** Defaults to `sans`. */
+    family?: keyof typeof fontFamily;
+  }
 >;
+
+/** The font family of a text style. */
+export const textStyleFamily = (style: TextStyle): keyof typeof fontFamily => {
+  const s = textStyles[style];
+  return 'family' in s ? s.family : 'sans';
+};
+
+/**
+ * Inline code inside running text. Sized relative to the text around it (em),
+ * so it fits a heading as well as a paragraph.
+ */
+export const inlineCode = {
+  fontSize: '0.9em',
+  paddingBlock: '0.1em',
+  paddingInline: '0.35em',
+} as const;
 
 export type TextStyle = keyof typeof textStyles;

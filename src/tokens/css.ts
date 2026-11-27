@@ -1,5 +1,14 @@
 import { palette, semanticColors, type SemanticColor, type ThemeName } from './color.ts';
-import { fontFamily, fontSize, fontWeight, lineHeight, textStyles } from './typography.ts';
+import {
+  fontFamily,
+  fontSize,
+  fontWeight,
+  inlineCode,
+  lineHeight,
+  textStyleFamily,
+  textStyles,
+  type TextStyle,
+} from './typography.ts';
 import { breakpoint, duration, easing, iconSize, radius, shadow, space, zIndex } from './layout.ts';
 
 /** Prefix for every CSS custom property the system emits. */
@@ -22,7 +31,8 @@ export function staticVars(): Vars {
     (acc, [hue, steps]) => ({ ...acc, ...group(`palette-${hue}`, steps) }),
     {},
   );
-  const textStyleVars = Object.entries(textStyles).reduce<Vars>((acc, [name, s]) => {
+  const textStyleVars = (Object.entries(textStyles) as [TextStyle, (typeof textStyles)[TextStyle]][]).reduce<Vars>((acc, [name, s]) => {
+    acc[cssVarName('text', name, 'family')] = cssVar('font-family', textStyleFamily(name));
     acc[cssVarName('text', name, 'size')] = cssVar('font-size', s.size);
     acc[cssVarName('text', name, 'weight')] = cssVar('font-weight', s.weight);
     acc[cssVarName('text', name, 'line-height')] = cssVar('line-height', s.lineHeight);
@@ -36,6 +46,8 @@ export function staticVars(): Vars {
     ...group('font-size', fontSize),
     ...group('line-height', lineHeight),
     ...textStyleVars,
+    [cssVarName('code-inline', 'font-size')]: inlineCode.fontSize,
+    [cssVarName('code-inline', 'padding')]: `${inlineCode.paddingBlock} ${inlineCode.paddingInline}`,
     ...group('space', space),
     ...group('radius', radius),
     ...group('icon-size', iconSize),

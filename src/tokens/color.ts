@@ -113,6 +113,19 @@ export const semanticColors = {
     'warning-default': p.amber[500],
     'warning-subtle': p.amber[50],
     'warning-text': p.amber[800],
+
+    // Syntax highlighting, after GitHub's light theme (what simple-blog's highlight.js uses).
+    'syntax-comment': '#6a737d',
+    'syntax-keyword': '#d73a49',
+    'syntax-function': '#6f42c1',
+    'syntax-constant': '#005cc5',
+    'syntax-string': '#032f62',
+    'syntax-builtin': '#e36209',
+    'syntax-tag': '#22863a',
+    'syntax-addition': '#22863a',
+    'syntax-addition-bg': '#f0fff4',
+    'syntax-deletion': '#b31d28',
+    'syntax-deletion-bg': '#ffeef0',
   },
   dark: {
     'bg-canvas': p.neutral[950],
@@ -150,6 +163,19 @@ export const semanticColors = {
     'warning-default': p.amber[400],
     'warning-subtle': p.amber[900],
     'warning-text': p.amber[200],
+
+    // Syntax highlighting, after GitHub's dark theme.
+    'syntax-comment': '#8b949e',
+    'syntax-keyword': '#ff7b72',
+    'syntax-function': '#d2a8ff',
+    'syntax-constant': '#79c0ff',
+    'syntax-string': '#a5d6ff',
+    'syntax-builtin': '#ffa657',
+    'syntax-tag': '#7ee787',
+    'syntax-addition': '#aff5b4',
+    'syntax-addition-bg': '#033a16',
+    'syntax-deletion': '#ffdcd7',
+    'syntax-deletion-bg': '#67060c',
   },
 } as const satisfies Record<string, Record<string, string>>;
 

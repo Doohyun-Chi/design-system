@@ -42,6 +42,38 @@ fallback right away. Importing the package (`import 'design-system'`) includes i
 | `reading` | Post and editor content (line height 1.8) |
 | `small` | Hints, notes, dates, errors |
 | `caption` | Navigation items, book dates |
+| `code` | Code-like values on their own: keys, slugs, paths (mono, 0.85rem) |
+| `code-block` | Multi-line code in a block (mono, 0.85rem, line height 1.5) |
+
+## Code
+
+Code is set in **D2Coding**. There are three cases:
+
+| Case | Use | Look |
+| --- | --- | --- |
+| Inline, inside a sentence | [`<Code>`](?path=/docs/components-code--docs) | `0.9em` of the surrounding text, `0.1em 0.35em` padding, surface background, 1px border, 3px radius |
+| A value on its own (key, slug, path) | `<Text variant="code">` | `code` text style, no chrome |
+| A block of code | [`<CodeBlock>`](?path=/docs/components-code--docs) or `className="ds-code-block"` on a `<pre>` | `code-block` text style, `1em` padding, 1px border, 4px radius, scrolls sideways |
+
+Inline code is sized in `em` on purpose (`--ds-code-inline-font-size`), so it scales inside a heading or a hint.
+
+### Syntax colors
+
+Highlighted code uses the `--ds-color-syntax-*` tokens, after GitHub's light and dark themes — the look simple-blog
+gets from highlight.js's `github.css`, but following the theme switch. `.ds-code-block` maps highlight.js classes
+(`hljs-keyword`, `hljs-string`, …) to them, so output from `rehype-highlight` or `hljs.highlight()` needs no extra
+stylesheet.
+
+| Token | Applies to |
+| --- | --- |
+| `syntax-comment` | Comments, quotes |
+| `syntax-keyword` | Keywords, types |
+| `syntax-function` | Function and class names |
+| `syntax-constant` | Numbers, literals, attributes, variables |
+| `syntax-string` | Strings, regular expressions |
+| `syntax-builtin` | Built-ins, symbols |
+| `syntax-tag` | Tag and selector names |
+| `syntax-addition` / `-deletion` (+ `-bg`) | Diff lines |
 
 ## Korean line breaking
 

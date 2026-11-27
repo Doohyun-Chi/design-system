@@ -1,0 +1,90 @@
+/* Inline code inside running text: sized relative to the text around it. */
+.ds-code {
+  padding: var(--ds-code-inline-padding);
+  font-family: var(--ds-font-family-mono);
+  font-size: var(--ds-code-inline-font-size);
+  color: var(--ds-color-text-primary);
+  background: var(--ds-color-bg-surface);
+  border: 1px solid var(--ds-color-border-default);
+  border-radius: var(--ds-radius-sm);
+  overflow-wrap: anywhere;
+}
+
+/*
+ * A block of code. Long lines scroll sideways instead of wrapping.
+ * Also usable as a plain class on a <pre> rendered by markdown (e.g. react-markdown + rehype-highlight).
+ */
+.ds-code-block {
+  margin: 0;
+  padding: 1em;
+  overflow-x: auto;
+  font-family: var(--ds-text-code-block-family);
+  font-size: var(--ds-text-code-block-size);
+  line-height: var(--ds-text-code-block-line-height);
+  color: var(--ds-color-text-primary);
+  background: var(--ds-color-bg-surface);
+  border: 1px solid var(--ds-color-border-default);
+  border-radius: var(--ds-radius-md);
+  overflow-wrap: normal;
+  tab-size: 2;
+}
+
+.ds-code-block code {
+  font: inherit;
+  white-space: pre;
+}
+
+/* A highlight.js theme, if one is also loaded, must not pad or paint over the block. */
+.ds-code-block code.hljs {
+  padding: 0;
+  color: inherit;
+  background: none;
+}
+
+/* highlight.js token classes → syntax color tokens (GitHub light / dark). */
+.ds-code-block :is(.hljs-comment, .hljs-quote) {
+  color: var(--ds-color-syntax-comment);
+  font-style: italic;
+}
+
+.ds-code-block :is(.hljs-keyword, .hljs-doctag, .hljs-template-tag, .hljs-template-variable, .hljs-type, .hljs-variable.language_) {
+  color: var(--ds-color-syntax-keyword);
+}
+
+.ds-code-block :is(.hljs-title, .hljs-title.class_, .hljs-title.function_) {
+  color: var(--ds-color-syntax-function);
+}
+
+.ds-code-block :is(.hljs-attr, .hljs-attribute, .hljs-literal, .hljs-meta, .hljs-number, .hljs-operator, .hljs-variable, .hljs-selector-attr, .hljs-selector-class, .hljs-selector-id, .hljs-section) {
+  color: var(--ds-color-syntax-constant);
+}
+
+.ds-code-block :is(.hljs-string, .hljs-regexp, .hljs-meta .hljs-string) {
+  color: var(--ds-color-syntax-string);
+}
+
+.ds-code-block :is(.hljs-built_in, .hljs-symbol) {
+  color: var(--ds-color-syntax-builtin);
+}
+
+.ds-code-block :is(.hljs-name, .hljs-selector-tag, .hljs-selector-pseudo, .hljs-bullet) {
+  color: var(--ds-color-syntax-tag);
+}
+
+.ds-code-block :is(.hljs-section, .hljs-strong) {
+  font-weight: var(--ds-font-weight-bold);
+}
+
+.ds-code-block .hljs-emphasis {
+  font-style: italic;
+}
+
+.ds-code-block .hljs-addition {
+  color: var(--ds-color-syntax-addition);
+  background: var(--ds-color-syntax-addition-bg);
+}
+
+.ds-code-block .hljs-deletion {
+  color: var(--ds-color-syntax-deletion);
+  background: var(--ds-color-syntax-deletion-bg);
+}
