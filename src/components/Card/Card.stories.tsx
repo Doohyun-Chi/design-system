@@ -50,6 +50,7 @@ export const Book: Story = {
   args: {
     image: { src: bookCover, alt: '' },
     mediaWidth: '7em',
+    mediaRatio: '7 / 10',
     title: '함께 자라기 — 애자일로 가는 길',
     external: true,
     titleAddon: <IconButton icon={IconPencil} label="책 수정" variant="ghost" size="sm" />,
@@ -84,6 +85,18 @@ export const NoPicture: Story = {
   },
 };
 
+/** A tall picture, like a phone screenshot, is cropped to the content's height instead of hanging below it. */
+export const TallPicture: Story = {
+  name: 'Tall picture stays inside the card',
+  args: {
+    image: { src: picture(140, 560, '#34303a', 'TALL'), alt: '' },
+    mediaWidth: '8em',
+    meta: '초안 · 2026-09-27',
+    lines: 3,
+    children: insight,
+  },
+};
+
 export const TextOnly: Story = {
   name: 'Without a picture column',
   args: { image: undefined },
@@ -104,6 +117,7 @@ export const List: Story = {
             {...args}
             image={{ src: picture(140, 200, ['#8a4b1f', '#0a7a2f', '#5b5560'][i], 'BOOK'), alt: '' }}
             mediaWidth="7em"
+            mediaRatio="7 / 10"
             title={title}
             lines={2}
             children={insight}

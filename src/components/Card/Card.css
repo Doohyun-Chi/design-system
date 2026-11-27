@@ -1,7 +1,7 @@
 /* A picture on the left, the content on the right, 1rem apart. */
 .ds-card {
   display: flex;
-  align-items: flex-start;
+  align-items: stretch;
   gap: var(--ds-space-4);
   min-width: 0;
 }
@@ -10,20 +10,42 @@
   flex: 0 0 var(--ds-card-media-width, 7em);
   width: var(--ds-card-media-width, 7em);
   min-width: 0;
+  align-self: flex-start;
 }
 
-.ds-card__media img {
-  display: block;
-  width: 100%;
-  height: auto;
+/*
+ * A picture never makes the card taller than its content: the box takes the content's height (at least a
+ * 4:3 landscape) and the picture is cropped to it, keeping the top.
+ */
+.ds-card__media--image {
+  align-self: stretch;
+  position: relative;
+  min-height: calc(var(--ds-card-media-width, 7em) * 0.75);
+  overflow: hidden;
   border: 1px solid var(--ds-color-border-default);
   border-radius: var(--ds-radius-md);
   background: var(--ds-color-bg-subtle);
 }
 
-.ds-card__media a {
+/* A fixed shape, e.g. book covers: the picture is shown whole and the card grows to fit it if needed. */
+.ds-card__media--ratio {
+  align-self: flex-start;
+  aspect-ratio: var(--ds-card-media-ratio);
+  min-height: 0;
+}
+
+.ds-card__media--image a,
+.ds-card__media--image img {
+  position: absolute;
+  inset: 0;
   display: block;
-  border-radius: var(--ds-radius-md);
+  width: 100%;
+  height: 100%;
+}
+
+.ds-card__media--image img {
+  object-fit: cover;
+  object-position: top;
 }
 
 .ds-card__content {

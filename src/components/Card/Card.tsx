@@ -9,12 +9,17 @@ export interface CardImage {
 }
 
 export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
-  /** The picture on the left. Its width is `mediaWidth`; its height follows its proportions. */
+  /**
+   * The picture on the left, `mediaWidth` wide. It stays inside the card: it fills the height of the content and
+   * is cropped (from the top) to fit, unless `mediaRatio` fixes its shape.
+   */
   image?: CardImage;
   /** Custom content for the picture column, e.g. a fallback icon when there is no picture. Overrides `image`. */
   media?: ReactNode;
   /** Width of the picture column. Defaults to `7em`. */
   mediaWidth?: string;
+  /** Fix the picture's shape, e.g. `'2 / 3'` for book covers, so it is shown whole instead of fitted to the content. */
+  mediaRatio?: string;
   title: ReactNode;
   /** Makes the title (and the picture) a link. */
   href?: string;
@@ -44,6 +49,7 @@ export function Card({
   image,
   media,
   mediaWidth,
+  mediaRatio,
   title,
   href,
   external,
@@ -62,13 +68,20 @@ export function Card({
   const picture = media ?? (image && <img src={image.src} alt={image.alt} loading="lazy" />);
   const vars = {
     ...(mediaWidth && { '--ds-card-media-width': mediaWidth }),
+    ...(mediaRatio && { '--ds-card-media-ratio': mediaRatio }),
     ...(lines !== undefined && { '--ds-card-lines': lines }),
   } as CSSProperties;
 
   return (
     <Element className={cx('ds-card', className)} style={{ ...vars, ...style }} {...rest}>
       {picture && (
-        <div className="ds-card__media">
+        <div
+          className={cx(
+            'ds-card__media',
+            !media && 'ds-card__media--image',
+            !media && mediaRatio && 'ds-card__media--ratio',
+          )}
+        >
           {/* The title carries the same link, so the picture's copy is skipped by keyboard and screen readers. */}
           {linkProps && !media ? (
             <a {...linkProps} tabIndex={-1} aria-hidden="true">
