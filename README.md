@@ -4,6 +4,8 @@ Shared UI for simple-blog: design tokens (as CSS custom properties), web fonts (
 a light/dark theme, and basic React components — `Text`, `Icon`, `Button`, `IconButton`, `Field`,
 `TextInput`, `TextArea`, `Select`, `Checkbox`, `Code`, `CodeBlock`.
 
+**Storybook:** https://doohyun-chi.github.io/design-system/ (deployed from `main` by `.github/workflows/storybook.yml`)
+
 ## Install
 
 From GitHub, pinned to a tag. npm builds the package on install (`prepare`), so no registry is needed:
