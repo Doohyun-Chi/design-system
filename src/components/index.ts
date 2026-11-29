@@ -17,3 +17,6 @@ export { Checkbox, type CheckboxProps } from './Checkbox/Checkbox.tsx';
 export { Code, CodeBlock, type CodeProps, type CodeBlockProps } from './Code/Code.tsx';
 export { Card, type CardProps, type CardImage } from './Card/Card.tsx';
 export { alert, confirm, type AlertOptions, type ConfirmOptions } from './Dialog/dialogs.tsx';
+export { TileCard, type TileCardProps } from './TileCard/TileCard.tsx';
+export { CardGrid, type CardGridProps } from './CardGrid/CardGrid.tsx';
+export { Avatar, type AvatarProps } from './Avatar/Avatar.tsx';

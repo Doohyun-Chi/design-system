@@ -1,0 +1,14 @@
+.ds-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--ds-card-grid-min, 18rem), 100%), 1fr));
+  gap: var(--ds-card-grid-gap, var(--ds-space-8));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-card-grid > li {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}

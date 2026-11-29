@@ -1,0 +1,133 @@
+/* A card for grids: picture on top, content below, an optional footer bar. */
+.ds-tile-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%; /* fill the grid cell, so cards in a row have the same height */
+  min-width: 0;
+  overflow: hidden;
+  background: var(--ds-color-bg-surface);
+  border-radius: var(--ds-radius-md);
+  box-shadow: var(--ds-shadow-md);
+  transition:
+    transform var(--ds-duration-normal) var(--ds-easing-standard),
+    box-shadow var(--ds-duration-normal) var(--ds-easing-standard);
+}
+
+/* A linked card lifts on hover and when its link has keyboard focus. */
+.ds-tile-card--link:hover,
+.ds-tile-card--link:has(.ds-tile-card__link:focus-visible) {
+  transform: translateY(-0.5rem);
+  box-shadow: var(--ds-shadow-xl);
+}
+
+.ds-tile-card__media {
+  position: relative;
+  flex: none;
+  aspect-ratio: var(--ds-tile-card-ratio, 1.91 / 1);
+  overflow: hidden;
+  background: var(--ds-color-bg-subtle);
+}
+
+.ds-tile-card__media--image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Custom content, e.g. a fallback icon: centered, and a lone icon fills half the height. */
+.ds-tile-card__media--custom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ds-color-text-tertiary);
+}
+
+.ds-tile-card__media--custom > svg {
+  width: auto;
+  height: 50%;
+  aspect-ratio: 1;
+}
+
+.ds-tile-card__content {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1);
+  padding: var(--ds-space-4);
+  min-width: 0;
+}
+
+.ds-tile-card__title {
+  margin: 0;
+  font-size: var(--ds-text-item-title-size);
+  font-weight: var(--ds-text-item-title-weight);
+  line-height: var(--ds-text-item-title-line-height);
+  color: var(--ds-color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ds-tile-card__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Stretch the title link over the whole card. */
+.ds-tile-card__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.ds-tile-card__link:focus-visible {
+  outline: none;
+}
+
+.ds-tile-card__link:focus-visible::after {
+  outline: 2px solid var(--ds-color-border-focus);
+  outline-offset: -2px;
+  border-radius: inherit;
+}
+
+/* Exactly --ds-tile-card-lines lines: cut off with an ellipsis, or padded when the text is shorter. */
+.ds-tile-card__body {
+  --_line: calc(var(--ds-text-small-size) * var(--ds-text-small-line-height));
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--ds-tile-card-lines);
+  line-clamp: var(--ds-tile-card-lines);
+  overflow: hidden;
+  height: calc(var(--_line) * var(--ds-tile-card-lines));
+  font-size: var(--ds-text-small-size);
+  line-height: var(--ds-text-small-line-height);
+  color: var(--ds-color-text-body);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* At the bottom of the content, so it lines up across a row. */
+.ds-tile-card__meta {
+  margin-top: auto;
+  padding-top: var(--ds-space-3);
+  font-size: var(--ds-text-caption-size);
+  line-height: var(--ds-text-caption-line-height);
+  color: var(--ds-color-text-tertiary);
+}
+
+.ds-tile-card__footer {
+  position: relative;
+  z-index: 1; /* above the stretched link, so footer links work on their own */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-2);
+  padding: var(--ds-space-2) var(--ds-space-4);
+  border-top: 1px solid var(--ds-color-border-default);
+  font-size: var(--ds-text-caption-size);
+  line-height: var(--ds-text-caption-line-height);
+  color: var(--ds-color-text-secondary);
+}
