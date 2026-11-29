@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import type { ComponentPropsWithRef, ReactNode } from 'react';
 import type { TablerIcon } from '@tabler/icons-react';
 import { Icon } from '../Icon/Icon.tsx';
 import { cx } from '../cx.ts';
@@ -19,7 +19,7 @@ export function buttonClassName({
   return cx('ds-button', `ds-button--${variant}`, size === 'sm' && 'ds-button--sm', iconOnly && 'ds-button--icon');
 }
 
-export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+export interface ButtonProps extends ComponentPropsWithRef<'button'> {
   /** Defaults to `secondary`. Use `primary` for the one main action of a view, `danger` for deletion. */
   variant?: ButtonVariant;
   size?: ButtonSize;
@@ -45,7 +45,7 @@ export function Button({
   );
 }
 
-export interface IconButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
+export interface IconButtonProps extends Omit<ComponentPropsWithRef<'button'>, 'children'> {
   icon: TablerIcon;
   /** Required: becomes the tooltip (`title`) and the accessible name (`aria-label`). */
   label: string;

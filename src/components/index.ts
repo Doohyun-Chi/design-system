@@ -16,3 +16,4 @@ export { Select, type SelectProps } from './Select/Select.tsx';
 export { Checkbox, type CheckboxProps } from './Checkbox/Checkbox.tsx';
 export { Code, CodeBlock, type CodeProps, type CodeBlockProps } from './Code/Code.tsx';
 export { Card, type CardProps, type CardImage } from './Card/Card.tsx';
+export { alert, confirm, type AlertOptions, type ConfirmOptions } from './Dialog/dialogs.tsx';

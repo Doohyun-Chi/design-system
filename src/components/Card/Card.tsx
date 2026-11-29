@@ -14,7 +14,10 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
    * is cropped (from the top) to fit, unless `mediaRatio` fixes its shape.
    */
   image?: CardImage;
-  /** Custom content for the picture column, e.g. a fallback icon when there is no picture. Overrides `image`. */
+  /**
+   * Custom content for the picture box, e.g. a fallback icon when there is no picture. Overrides `image`.
+   * It is centered in the same bordered box as a picture; a lone icon or image fills 80% of it.
+   */
   media?: ReactNode;
   /** Width of the picture column. Defaults to `7em`. */
   mediaWidth?: string;
@@ -78,8 +81,8 @@ export function Card({
         <div
           className={cx(
             'ds-card__media',
-            !media && 'ds-card__media--image',
-            !media && mediaRatio && 'ds-card__media--ratio',
+            media ? 'ds-card__media--custom' : 'ds-card__media--image',
+            mediaRatio && 'ds-card__media--ratio',
           )}
         >
           {/* The title carries the same link, so the picture's copy is skipped by keyboard and screen readers. */}

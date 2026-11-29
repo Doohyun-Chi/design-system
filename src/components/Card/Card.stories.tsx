@@ -72,12 +72,9 @@ export const NoPicture: Story = {
   name: 'Book without a picture',
   args: {
     image: undefined,
-    media: (
-      <div style={{ display: 'grid', placeItems: 'center', aspectRatio: '7 / 10', color: 'var(--ds-color-text-tertiary)' }}>
-        <Icon icon={IconBookOff} size="4em" stroke={1} label="썸네일 없음" />
-      </div>
-    ),
+    media: <Icon icon={IconBookOff} stroke={1} label="썸네일 없음" />,
     mediaWidth: '7em',
+    mediaRatio: '7 / 10',
     title: '아직 표지가 없는 책',
     meta: <i>2026-11-27 등록</i>,
     children: undefined,

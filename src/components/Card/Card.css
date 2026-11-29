@@ -17,7 +17,8 @@
  * A picture never makes the card taller than its content: the box takes the content's height (at least a
  * 4:3 landscape) and the picture is cropped to it, keeping the top.
  */
-.ds-card__media--image {
+.ds-card__media--image,
+.ds-card__media--custom {
   align-self: stretch;
   position: relative;
   min-height: calc(var(--ds-card-media-width, 7em) * 0.75);
@@ -32,6 +33,21 @@
   align-self: flex-start;
   aspect-ratio: var(--ds-card-media-ratio);
   min-height: 0;
+}
+
+/* Custom content, e.g. a fallback icon: centered, and a lone icon or image fills 80% of the box. */
+.ds-card__media--custom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ds-color-text-tertiary);
+}
+
+.ds-card__media--custom > svg,
+.ds-card__media--custom > img {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
 }
 
 .ds-card__media--image a,

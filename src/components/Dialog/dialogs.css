@@ -1,0 +1,93 @@
+/* alert(): messages at the bottom of the window, stacking up while they are not dismissed. */
+.ds-alerts {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: var(--ds-z-toast);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ds-space-2);
+  max-height: 100dvh;
+  padding: var(--ds-space-4);
+  overflow-y: auto;
+  pointer-events: none;
+}
+
+.ds-alert {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-4);
+  width: min(32rem, 100%);
+  padding: var(--ds-space-3) var(--ds-space-3) var(--ds-space-3) var(--ds-space-4);
+  background: var(--ds-color-bg-surface);
+  color: var(--ds-color-text-body);
+  border: 1px solid var(--ds-color-border-default);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-lg);
+  animation: ds-alert-in var(--ds-duration-normal) var(--ds-easing-enter);
+}
+
+.ds-alert__message {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  white-space: pre-wrap; /* keep line breaks, like the native alert */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.ds-alert > .ds-button {
+  flex: none;
+}
+
+@keyframes ds-alert-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+/* confirm(): a modal dialog in the center of the window. */
+.ds-confirm {
+  width: min(26rem, calc(100% - 2 * var(--ds-space-4)));
+  max-height: calc(100dvh - 2 * var(--ds-space-4));
+  margin: auto;
+  padding: var(--ds-space-6) var(--ds-space-6) var(--ds-space-4);
+  background: var(--ds-color-bg-surface);
+  color: var(--ds-color-text-body);
+  border: 1px solid var(--ds-color-border-default);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-xl);
+  overflow-y: auto;
+}
+
+.ds-confirm[open] {
+  animation: ds-confirm-in var(--ds-duration-normal) var(--ds-easing-enter);
+}
+
+.ds-confirm::backdrop {
+  background: rgb(18 16 20 / 0.4);
+}
+
+.ds-confirm__message {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.ds-confirm__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--ds-space-2);
+  margin-top: var(--ds-space-6);
+}
+
+@keyframes ds-confirm-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
