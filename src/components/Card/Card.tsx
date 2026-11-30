@@ -24,6 +24,11 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
   /** Fix the picture's shape, e.g. `'2 / 3'` for book covers, so it is shown whole instead of fitted to the content. */
   mediaRatio?: string;
   title: ReactNode;
+  /**
+   * Cut the title off after this many lines, with an ellipsis; the full title shows on hover when it is text.
+   * Defaults to `1`. Pass `0` for no limit.
+   */
+  titleLines?: number;
   /** Makes the title (and the picture) a link. */
   href?: string;
   /** Open `href` in a new tab (e.g. a seller's page). */
@@ -54,6 +59,7 @@ export function Card({
   mediaWidth,
   mediaRatio,
   title,
+  titleLines = 1,
   href,
   external,
   titleAs: Title = 'h3',
@@ -73,6 +79,7 @@ export function Card({
     ...(mediaWidth && { '--ds-card-media-width': mediaWidth }),
     ...(mediaRatio && { '--ds-card-media-ratio': mediaRatio }),
     ...(lines !== undefined && { '--ds-card-lines': lines }),
+    ...(titleLines > 0 && { '--ds-card-title-lines': titleLines }),
   } as CSSProperties;
 
   return (
@@ -96,16 +103,21 @@ export function Card({
         </div>
       )}
       <div className="ds-card__content">
-        <Title className="ds-card__title">
-          {linkProps ? (
-            <a className="ds-card__title-link" {...linkProps}>
-              {title}
-            </a>
-          ) : (
-            title
-          )}
+        <div className="ds-card__heading">
+          <Title
+            className={cx('ds-card__title', titleLines > 0 && 'ds-card__title--clamp')}
+            title={titleLines > 0 && typeof title === 'string' ? title : undefined}
+          >
+            {linkProps ? (
+              <a className="ds-card__title-link" {...linkProps}>
+                {title}
+              </a>
+            ) : (
+              title
+            )}
+          </Title>
           {titleAddon && <span className="ds-card__title-addon">{titleAddon}</span>}
-        </Title>
+        </div>
         {meta && <div className="ds-card__meta">{meta}</div>}
         {children && <div className={cx('ds-card__body', lines !== undefined && 'ds-card__body--clamp')}>{children}</div>}
         {actions && <div className="ds-card__actions">{actions}</div>}

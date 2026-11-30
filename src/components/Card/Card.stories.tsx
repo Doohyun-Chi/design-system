@@ -94,6 +94,16 @@ export const TallPicture: Story = {
   },
 };
 
+/** Titles are cut off after one line by default; the full title shows on hover. `titleLines` changes the limit. */
+export const LongTitle: Story = {
+  name: 'Long title on one line',
+  args: {
+    title: 'ADR에서 배포까지 - Claude Code와 좋아요 기능 만들기, 그리고 그 다음 이야기',
+    lines: 3,
+    children: insight,
+  },
+};
+
 export const TextOnly: Story = {
   name: 'Without a picture column',
   args: { image: undefined },

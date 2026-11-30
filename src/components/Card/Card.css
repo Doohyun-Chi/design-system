@@ -72,14 +72,38 @@
   gap: var(--ds-space-1);
 }
 
+/* The title, and the addon beside it (kept outside the title so a cut-off title never hides it). */
+.ds-card__heading {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  min-width: 0;
+}
+
 .ds-card__title {
+  flex: 0 1 auto;
+  min-width: 0;
   margin: 0;
   font-size: var(--ds-text-item-title-size);
   font-weight: var(--ds-text-item-title-weight);
   line-height: var(--ds-text-item-title-line-height);
   color: var(--ds-color-text-primary);
   word-break: keep-all;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* Cut the title off after --ds-card-title-lines lines, with an ellipsis. */
+.ds-card__title--clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--ds-card-title-lines);
+  line-clamp: var(--ds-card-title-lines);
+  overflow: hidden;
+}
+
+/* Keep the focus ring inside the clipped title. */
+.ds-card__title--clamp .ds-card__title-link:focus-visible {
+  outline-offset: -2px;
 }
 
 .ds-card__title-link {
@@ -95,8 +119,7 @@
 /* Something small beside the title, e.g. an edit button. */
 .ds-card__title-addon {
   display: inline-flex;
-  vertical-align: middle;
-  margin-left: 0.4em;
+  flex: none;
 }
 
 .ds-card__meta {
