@@ -6,6 +6,19 @@
   min-width: 0;
 }
 
+/* A rank or index before the card, on the line of the title's first line. */
+.ds-card__leading {
+  flex: none;
+  min-width: 1.25em;
+  margin-right: calc(-1 * var(--ds-space-2)); /* closer to what follows than the card's 1rem gap */
+  font-size: var(--ds-text-item-title-size);
+  font-weight: var(--ds-font-weight-semibold);
+  line-height: var(--ds-text-item-title-line-height);
+  font-variant-numeric: tabular-nums;
+  color: var(--ds-color-text-tertiary);
+  text-align: center;
+}
+
 .ds-card__media {
   flex: 0 0 var(--ds-card-media-width, 7em);
   width: var(--ds-card-media-width, 7em);

@@ -104,6 +104,54 @@ export const LongTitle: Story = {
   },
 };
 
+/** `leading` puts a quiet marker, such as a rank, before the card. Use an `ol` so the order is announced. */
+export const Ranked: Story = {
+  name: 'Ranked list (leading)',
+  render: (args) => (
+    <ol style={{ display: 'grid', gap: '2em', margin: 0, padding: 0, listStyle: 'none' }}>
+      {['개발자로 오래 살아남는 법', '배포 후에도 이전 화면이 보이는 이유', 'ADR에서 배포까지'].map((title, i) => (
+        <li key={title}>
+          <Card
+            {...args}
+            leading={<span aria-hidden="true">{i + 1}</span>}
+            image={{ src: picture(320, 200, ['#8a4b1f', '#0a7a2f', '#5b5560'][i], 'POST'), alt: '' }}
+            mediaWidth="6em"
+            title={title}
+            meta="김창준 · 2026-11-27 · ♥ 12"
+            lines={3}
+          />
+        </li>
+      ))}
+    </ol>
+  ),
+};
+
+/** A compact row for narrow screens: rank, title and likes, a small picture on the right, no body. */
+export const CompactRow: Story = {
+  name: 'Compact row (leading + picture at the end)',
+  render: (args) => (
+    <ol style={{ display: 'grid', gap: '1em', margin: 0, padding: 0, listStyle: 'none', maxWidth: 360 }}>
+      {['개발자로 오래 살아남는 법', '배포 후에도 이전 화면이 보이는 이유 — 길면 두 줄까지', 'ADR에서 배포까지'].map((title, i) => (
+        <li key={title}>
+          <Card
+            {...args}
+            leading={<span aria-hidden="true">{i + 1}</span>}
+            image={{ src: picture(100, 100, ['#8a4b1f', '#0a7a2f', '#5b5560'][i], ''), alt: '' }}
+            mediaPosition="end"
+            mediaWidth="4.5em"
+            mediaRatio="1 / 1"
+            title={title}
+            titleLines={2}
+            meta="♥ 12"
+            lines={undefined}
+            children={undefined}
+          />
+        </li>
+      ))}
+    </ol>
+  ),
+};
+
 export const TextOnly: Story = {
   name: 'Without a picture column',
   args: { image: undefined },

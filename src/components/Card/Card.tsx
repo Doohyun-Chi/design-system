@@ -19,6 +19,13 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
    * It is centered in the same bordered box as a picture; a lone icon or image fills 80% of it.
    */
   media?: ReactNode;
+  /** Which side the picture is on. Defaults to `'start'` (left); `'end'` puts it on the right. */
+  mediaPosition?: 'start' | 'end';
+  /**
+   * A small marker before everything else, level with the title's first line: a rank, an index, a status.
+   * Muted, so it never outweighs the title. Mark it `aria-hidden` when the list already conveys the order.
+   */
+  leading?: ReactNode;
   /** Width of the picture column. Defaults to `7em`. */
   mediaWidth?: string;
   /** Fix the picture's shape, e.g. `'2 / 3'` for book covers, so it is shown whole instead of fitted to the content. */
@@ -58,6 +65,8 @@ export function Card({
   media,
   mediaWidth,
   mediaRatio,
+  mediaPosition = 'start',
+  leading,
   title,
   titleLines = 1,
   href,
@@ -82,26 +91,29 @@ export function Card({
     ...(titleLines > 0 && { '--ds-card-title-lines': titleLines }),
   } as CSSProperties;
 
+  const mediaEl = picture && (
+    <div
+      className={cx(
+        'ds-card__media',
+        media ? 'ds-card__media--custom' : 'ds-card__media--image',
+        mediaRatio && 'ds-card__media--ratio',
+      )}
+    >
+      {/* The title carries the same link, so the picture's copy is skipped by keyboard and screen readers. */}
+      {linkProps && !media ? (
+        <a {...linkProps} tabIndex={-1} aria-hidden="true">
+          {picture}
+        </a>
+      ) : (
+        picture
+      )}
+    </div>
+  );
+
   return (
     <Element className={cx('ds-card', className)} style={{ ...vars, ...style }} {...rest}>
-      {picture && (
-        <div
-          className={cx(
-            'ds-card__media',
-            media ? 'ds-card__media--custom' : 'ds-card__media--image',
-            mediaRatio && 'ds-card__media--ratio',
-          )}
-        >
-          {/* The title carries the same link, so the picture's copy is skipped by keyboard and screen readers. */}
-          {linkProps && !media ? (
-            <a {...linkProps} tabIndex={-1} aria-hidden="true">
-              {picture}
-            </a>
-          ) : (
-            picture
-          )}
-        </div>
-      )}
+      {leading && <div className="ds-card__leading">{leading}</div>}
+      {mediaPosition === 'start' && mediaEl}
       <div className="ds-card__content">
         <div className="ds-card__heading">
           <Title
@@ -122,6 +134,7 @@ export function Card({
         {children && <div className={cx('ds-card__body', lines !== undefined && 'ds-card__body--clamp')}>{children}</div>}
         {actions && <div className="ds-card__actions">{actions}</div>}
       </div>
+      {mediaPosition === 'end' && mediaEl}
     </Element>
   );
 }
