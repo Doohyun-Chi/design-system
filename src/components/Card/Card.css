@@ -143,6 +143,8 @@
 
 .ds-card__body {
   margin: 0;
+  font-size: var(--ds-text-small-size); /* same as TileCard's body */
+  line-height: var(--ds-text-small-line-height);
   color: var(--ds-color-text-body);
   word-break: keep-all;
   overflow-wrap: anywhere;
