@@ -1,6 +1,8 @@
-import type { CSSProperties, ElementType, HTMLAttributes, ReactNode } from 'react';
+import type { CSSProperties, ElementType, HTMLAttributes, MouseEvent, ReactNode } from 'react';
+import { IconHeart, IconHeartFilled } from '@tabler/icons-react';
 import type { CardImage } from '../Card/Card.tsx';
 import { cx } from '../cx.ts';
+import { Icon } from '../Icon/Icon.tsx';
 import './TileCard.css';
 
 export interface TileCardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
@@ -29,6 +31,17 @@ export interface TileCardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'
   meta?: ReactNode;
   /** A bar under a divider, e.g. the author on the left and likes on the right. */
   footer?: ReactNode;
+  /** The like count, shown at the right of the footer. */
+  likes?: number;
+  /** The viewer has liked this: a filled heart, and `aria-pressed` on the button. */
+  liked?: boolean;
+  /**
+   * Makes the heart a button. Called on click; the click never reaches the card link. The card does not know who is
+   * logged in: the app decides what happens, e.g. add the like, or go to the login page.
+   */
+  onLike?: (event: MouseEvent<HTMLButtonElement>) => void;
+  /** Accessible name of the like button. Defaults to `좋아요`. */
+  likeLabel?: string;
   /** The card's own element. Defaults to `article`. */
   as?: ElementType;
 }
@@ -49,6 +62,10 @@ export function TileCard({
   lines = 3,
   meta,
   footer,
+  likes,
+  liked,
+  onLike,
+  likeLabel = '좋아요',
   as: Element = 'article',
   className,
   style,
@@ -81,7 +98,44 @@ export function TileCard({
         {lines > 0 && <div className="ds-tile-card__body">{children}</div>}
         {meta && <div className="ds-tile-card__meta">{meta}</div>}
       </div>
-      {footer && <div className="ds-tile-card__footer">{footer}</div>}
+      {(footer || likes !== undefined || onLike) && (
+        <div className="ds-tile-card__footer">
+          {footer}
+          {(likes !== undefined || onLike) && (
+            <Like count={likes} liked={liked} onLike={onLike} label={likeLabel} />
+          )}
+        </div>
+      )}
     </Element>
+  );
+}
+
+interface LikeProps {
+  count?: number;
+  liked?: boolean;
+  onLike?: (event: MouseEvent<HTMLButtonElement>) => void;
+  label: string;
+}
+
+/** The heart and count at the right of the footer: a button when `onLike` is given, plain text otherwise. */
+function Like({ count, liked, onLike, label }: LikeProps) {
+  const heart = <Icon icon={liked ? IconHeartFilled : IconHeart} />;
+  if (!onLike) {
+    return (
+      <span className="ds-tile-card__like ds-tile-card__like--static">
+        <Icon icon={liked ? IconHeartFilled : IconHeart} label={label} /> {count}
+      </span>
+    );
+  }
+  const click = (event: MouseEvent<HTMLButtonElement>) => {
+    event.preventDefault();
+    event.stopPropagation();
+    onLike(event);
+  };
+  return (
+    <button type="button" className="ds-tile-card__like" aria-pressed={!!liked} aria-label={label} onClick={click}>
+      {heart}
+      {count !== undefined && <span>{count}</span>}
+    </button>
   );
 }

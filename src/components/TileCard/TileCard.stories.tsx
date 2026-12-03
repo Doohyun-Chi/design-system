@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { IconHeartFilled, IconPhotoOff } from '@tabler/icons-react';
+import { IconPhotoOff } from '@tabler/icons-react';
 import { TileCard } from './TileCard.tsx';
 import { CardGrid } from '../CardGrid/CardGrid.tsx';
 import { Avatar } from '../Avatar/Avatar.tsx';
@@ -18,19 +19,14 @@ const avatar = (bg: string) =>
     `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48"><rect width="48" height="48" fill="${bg}"/><circle cx="24" cy="19" r="9" fill="#fff" opacity=".85"/><circle cx="24" cy="48" r="17" fill="#fff" opacity=".85"/></svg>`,
   )}`;
 
-/** The footer the blog would use: the author on the left, likes on the right. */
-const Footer = ({ name, likes, color }: { name: string; likes: number; color: string }) => (
-  <>
-    <a href="#" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5em', color: 'inherit', textDecoration: 'none' }}>
-      <Avatar src={avatar(color)} name={name} />
-      <span>
-        by <b style={{ color: 'var(--ds-color-text-primary)' }}>{name}</b>
-      </span>
-    </a>
-    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3em' }}>
-      <Icon icon={IconHeartFilled} label="좋아요" /> {likes}
+/** The author on the left. The likes are TileCard's own props. */
+const Footer = ({ name, color }: { name: string; color: string }) => (
+  <a href="#" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5em', color: 'inherit', textDecoration: 'none' }}>
+    <Avatar src={avatar(color)} name={name} />
+    <span>
+      by <b style={{ color: 'var(--ds-color-text-primary)' }}>{name}</b>
     </span>
-  </>
+  </a>
 );
 
 const meta = {
@@ -44,7 +40,8 @@ const meta = {
     href: '#',
     children: '좋은 개발자는 코드를 짜는 사람이 아니라 문제를 푸는 사람이다. 지금 하고 있는 일이 정말 사용자의 문제를 풀고 있는지 다시 돌아보게 되었다. 측정하지 않은 개선은 개선이 아니다.',
     meta: '2026년 11월 27일 · 3개의 댓글',
-    footer: <Footer name="chidoo" likes={43} color="#5b5560" />,
+    footer: <Footer name="chidoo" color="#5b5560" />,
+    likes: 43,
   },
   argTypes: {
     image: { control: false },
@@ -85,6 +82,16 @@ export const NoFooter: Story = {
   args: { footer: undefined },
 };
 
+/** The app owns `likes` and `liked`; here a click toggles them. A guest would be sent to the login page instead. */
+export const Likeable: Story = {
+  decorators: single,
+  name: 'Like button',
+  render: (args) => {
+    const [liked, setLiked] = useState(false);
+    return <TileCard {...args} liked={liked} likes={(args.likes ?? 0) + (liked ? 1 : 0)} onLike={() => setLiked(!liked)} />;
+  },
+};
+
 const posts = [
   ['Velog, 나만의 프로필 카드 생성기', 'hello? no vello card~', '#8a4b1f', 43],
   ['2년차 주니어 프론트엔드 개발자의 눈물나는 이직 회고', '최근에 이직하고 나서 수습에 통과해 회사와 정식으로 일을 시작하게 되었습니다. 제 소중한 이직 이야기를 회고로 남겨보려고 글을 씁니다. 길게 쓰면 세 줄에서 잘립니다.', '#34303a', 17],
@@ -107,7 +114,8 @@ export const Grid: Story = {
               image={i === 2 ? undefined : { src: picture(color, 'POST'), alt: '' }}
               title={title}
               meta={`${i + 3}일 전 · ${i * 2 + 1}개의 댓글`}
-              footer={<Footer name={['0verfl0w767', 'osohyun', '유월', '김유현', 'TapK', '차승준'][i]} likes={likes} color={color} />}
+              footer={<Footer name={['0verfl0w767', 'osohyun', '유월', '김유현', 'TapK', '차승준'][i]} color={color} />}
+              likes={likes}
             >
               {body}
             </TileCard>

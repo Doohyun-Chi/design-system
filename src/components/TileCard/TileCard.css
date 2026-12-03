@@ -131,3 +131,38 @@
   line-height: var(--ds-text-caption-line-height);
   color: var(--ds-color-text-secondary);
 }
+
+/* The like: a button when the app gives `onLike`, so it sits above the stretched link (the footer is z-index 1). */
+.ds-tile-card__like {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  margin: 0;
+  padding: var(--ds-space-1) var(--ds-space-2);
+  border: 0;
+  border-radius: var(--ds-radius-md);
+  background: none;
+  font: inherit;
+  color: inherit;
+}
+
+.ds-tile-card__like--static {
+  padding: 0;
+}
+
+button.ds-tile-card__like {
+  cursor: pointer;
+}
+
+button.ds-tile-card__like:hover {
+  background: var(--ds-color-bg-subtle);
+}
+
+button.ds-tile-card__like:focus-visible {
+  outline: 2px solid var(--ds-color-border-focus);
+  outline-offset: 1px;
+}
+
+button.ds-tile-card__like[aria-pressed='true'] {
+  color: var(--ds-color-text-primary);
+}
