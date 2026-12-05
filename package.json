@@ -2,6 +2,7 @@
   "name": "design-system",
   "version": "0.5.2",
   "private": true,
+  "license": "SEE LICENSE IN LICENSE",
   "description": "Shared UI for simple-blog: design tokens, fonts, and basic React components.",
   "type": "module",
   "main": "./dist/index.js",

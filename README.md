@@ -62,3 +62,10 @@ To try local changes in an app without tagging, run `npm link` here and `npm lin
 ## Release
 
 Bump `version` in `package.json`, commit, tag `vX.Y.Z`, push the tag, and update the tag in the app's dependency.
+
+## License
+
+Design System is source-available, not open source in the OSI sense. Personal and noncommercial use is free under the [PolyForm Noncommercial License 1.0.0](LICENSE).
+Commercial or enterprise use needs a separate commercial license from the owner. To ask for one, reach the owner through the GitHub profile [Doohyun-Chi](https://github.com/Doohyun-Chi).
+
+Contributions are welcome under the terms in [CONTRIBUTING.md](CONTRIBUTING.md) and [CLA.md](CLA.md).
