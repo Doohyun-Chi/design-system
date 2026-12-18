@@ -3,6 +3,7 @@ import {
   IconDeviceFloppy, IconWorldUpload, IconWorldCheck, IconTrash, IconPencil, IconEdit, IconFilePlus, IconList,
   IconCopy, IconCheck, IconRss, IconLogin, IconLogout, IconMenu2, IconBooks, IconPlus, IconCalendarCheck,
   IconPencilPlus, IconArticle, IconBookOff, IconTag, IconReplace, IconArrowBarToDown, IconVectorBezier2, IconSitemap,
+  IconTags, IconBookmarks, IconUser, IconBriefcase, IconSettings, IconCaretDownFilled,
 } from '@tabler/icons-react';
 import { Icon } from '../components/Icon/Icon.tsx';
 
@@ -76,6 +77,12 @@ The meanings simple-blog has settled on. Reuse them so the same action always ha
     [IconArrowBarToDown, 'Insert into body', 'IconArrowBarToDown'],
     [IconVectorBezier2, 'draw.io diagram', 'IconVectorBezier2'],
     [IconSitemap, 'Mermaid diagram', 'IconSitemap'],
+    [IconTags, 'Tags', 'IconTags'],
+    [IconBookmarks, 'Bookmarks', 'IconBookmarks'],
+    [IconUser, 'Profile', 'IconUser'],
+    [IconBriefcase, 'Career', 'IconBriefcase'],
+    [IconSettings, 'Settings', 'IconSettings'],
+    [IconCaretDownFilled, 'Open submenu', 'IconCaretDownFilled'],
   ].map(([glyph, meaning, name]) => (
     <div key={name} style={{ display: 'grid', gap: 4, justifyItems: 'start', fontSize: 13 }}>
       <Icon icon={glyph} size="1.75rem" />
